@@ -18,9 +18,10 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # ---- target table: label | parent dir | human description -------------------
 # Keep these paths in lockstep with install.sh.
-TARGET_LABELS=(claude hermes opencode deepseek agy)
+TARGET_LABELS=(codex claude hermes opencode deepseek agy)
 target_dir() {
   case "$1" in
+    codex)    echo "${CODEX_HOME:-$HOME/.codex}" ;;
     claude)   echo "$HOME/.claude" ;;
     hermes)   echo "$HOME/.hermes" ;;
     opencode) echo "$HOME/.config/opencode" ;;
@@ -30,6 +31,7 @@ target_dir() {
 }
 target_desc() {
   case "$1" in
+    codex)    echo "Codex" ;;
     claude)   echo "Claude Code" ;;
     hermes)   echo "Hermes" ;;
     opencode) echo "opencode" ;;

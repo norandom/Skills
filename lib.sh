@@ -495,7 +495,7 @@ lib_unlink_target() {
   while read -r name; do
     [ -n "$name" ] || continue
     link="$dst_dir/$name"
-    if [ -L "$link" ]; then
+    if [ -L "$link" ] && [ "$(readlink "$link")" = "$LIB_ROOT/$name" ]; then
       lib_run rm "$link"
       printf '         - %s\n' "$name"
     fi

@@ -266,6 +266,7 @@ Flags:
 
 | Flag | Target |
 | ---- | ------ |
+| `--codex` | `~/.codex/skills/` or `$CODEX_HOME/skills/` if set (Codex) |
 | `--claude` | `~/.claude/skills/` (Claude Code) |
 | `--hermes` | `~/.hermes/skills/` |
 | `--opencode` | `~/.config/opencode/skills/` |
@@ -279,6 +280,7 @@ Flags:
 Examples:
 
 ```bash
+./install.sh --codex                # Codex only
 ./install.sh --claude --opencode    # just these two
 ./install.sh --dry-run              # preview
 ./install.sh --force                # replace whatever's there
